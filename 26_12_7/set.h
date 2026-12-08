@@ -3,5 +3,12 @@
 
 namespace Sashtok
 {
+	template<class K, class V>
+	class set
+	{
+	public:
 
+	private:
+
+	};
 }
