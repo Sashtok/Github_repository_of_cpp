@@ -7,17 +7,17 @@ enum Color
 	black
 };
 
-template<class K, class V>
+template<class T>
 struct RB_tree_node
 {
-	std::pair<K, V> _key_value;
+	T _data;
 	RB_tree_node* _left = nullptr;
 	RB_tree_node* _right = nullptr;
 	RB_tree_node* _parent = nullptr;
 	Color _color = red;
 
-	RB_tree_node(const std::pair<K, V>& key_value = std::pair<K, V>())
-		: _key_value(key_value)
+	RB_tree_node(const T& data = T())
+		: _data(data)
 	{}
 };
 
