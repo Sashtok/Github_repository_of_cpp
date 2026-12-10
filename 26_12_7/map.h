@@ -7,8 +7,11 @@ namespace Sashtok
 	class map
 	{
 	public:
+		class map_KofV
+		{
 
+		};
 	private:
-
+		RB_tree<K, V, map_KofV> tree;
 	};
 }

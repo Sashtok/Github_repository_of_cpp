@@ -7,8 +7,11 @@ namespace Sashtok
 	class set
 	{
 	public:
+		class set_KofV
+		{
 
+		};
 	private:
-
+		RB_tree<K, V, set_KofV> tree;
 	};
 }
