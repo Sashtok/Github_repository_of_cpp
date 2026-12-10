@@ -21,7 +21,7 @@ struct RB_tree_node
 	{}
 };
 
-template<class K, class V>
+template<class K, class V, class KofV>
 class RB_tree
 {
 	using node = RB_tree_node<K, V>;
