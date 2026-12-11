@@ -9,7 +9,10 @@ namespace Sashtok
 	public:
 		class set_KofV
 		{
-
+			const K& KofV(const RB_tree_node& node)
+			{
+				return node->_data;
+			}
 		};
 	private:
 		RB_tree<K, V, set_KofV> tree;
