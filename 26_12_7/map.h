@@ -7,14 +7,14 @@ namespace Sashtok
 	class map
 	{
 	public:
-		class map_KofV
+		class map_KeyOfValue
 		{
-			const K& KofV(const RB_tree_node& node)
+			const K& KofV(const pair<K, V>& value)
 			{
-				return node->_data.first;
+				return value.first;
 			}
 		};
 	private:
-		RB_tree<K, V, map_KofV> tree;
+		RB_tree<K, pair<K, V>, map_KeyOfValue> _tree;
 	};
 }

@@ -21,16 +21,17 @@ struct RB_tree_node
 	{}
 };
 
-template<class K, class V, class KofV>
+template<class K, class V, class KeyOfValue>
 class RB_tree
 {
-	using node = RB_tree_node<K, V>;
+	using node = RB_tree_node<V>;
 public:
-	bool insert(const std::pair<K, V>& key_value)
+	bool insert(const V& value)
 	{
+		KeyOfValue KofV;
 		if (_root == nullptr)
 		{
-			_root = new node(key_value);
+			_root = new node(value);
 			_root->_color = black;
 			return true;
 		}
@@ -38,12 +39,12 @@ public:
 		node* cur = _root;
 		while (cur)
 		{
-			if (key_value.first > cur->_key_value.first)
+			if (KofV(value) > KofV(cur->_data))
 			{
 				parent = cur;
 				cur = cur->_right;
 			}
-			else if (key_value.first < cur->_key_value.first)
+			else if (KofV(value) < KofV(cur->_data))
 			{
 				parent = cur;
 				cur = cur->_left;
@@ -53,8 +54,8 @@ public:
 				return false;
 			}
 		}
-		cur = new node(key_value);
-		if (cur->_key_value.first > parent->_key_value.first)
+		cur = new node(value);
+		if (KofV(cur->_data) > KofV(parent->_data))
 		{
 			parent->_right = cur;
 		}
@@ -156,14 +157,15 @@ public:
 
 	node* find(const K& key)
 	{
+		KeyOfValue KofV;
 		node* cur = _root;
 		while (cur)
 		{
-			if (key > cur->_key_value.first)
+			if (key > KofV(cur->_data))
 			{
 				cur = cur->_right;
 			}
-			else if (key < cur->_key_value.first)
+			else if (key < KofV(cur->_data))
 			{
 				cur = cur->_left;
 			}

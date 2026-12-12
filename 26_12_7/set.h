@@ -1,20 +1,23 @@
 ﻿#pragma once
 #include"RBTree.h"
 
+template<class T>
+class RB_tree_node;
+
 namespace Sashtok
 {
-	template<class K, class V>
+	template<class K>
 	class set
 	{
 	public:
-		class set_KofV
+		class set_KeyOfValue
 		{
-			const K& KofV(const RB_tree_node& node)
+			const K& KofV(const K& key)
 			{
-				return node->_data;
+				return key;
 			}
 		};
 	private:
-		RB_tree<K, V, set_KofV> tree;
+		RB_tree<K, K, set_KeyOfValue> _tree;
 	};
 }
