@@ -17,6 +17,7 @@ namespace Sashtok
 				return key;
 			}
 		};
+		insert();
 	private:
 		RB_tree<K, K, set_KeyOfValue> _tree;
 	};
