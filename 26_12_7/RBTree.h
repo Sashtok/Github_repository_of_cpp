@@ -21,17 +21,36 @@ struct RB_tree_node
 	{}
 };
 
-template<class K, class V, class KeyOfValue>
+struct RB_tree_iterator
+{
+	RB_tree_iterator();
+
+	operator*();
+
+	operator->();
+
+	operator==();
+
+	operator!=();
+
+	operator++();
+};
+
+template<class K, class T, class KeyOfT>
 class RB_tree
 {
-	using node = RB_tree_node<V>;
+	using node = RB_tree_node<T>;
 public:
-	bool insert(const V& value)
+	begin();
+
+	end();
+
+	bool insert(const T& data)
 	{
-		KeyOfValue KofV;
+		KeyOfT KofT;
 		if (_root == nullptr)
 		{
-			_root = new node(value);
+			_root = new node(data);
 			_root->_color = black;
 			return true;
 		}
@@ -39,12 +58,12 @@ public:
 		node* cur = _root;
 		while (cur)
 		{
-			if (KofV(value) > KofV(cur->_data))
+			if (KofT(data) > KofT(cur->_data))
 			{
 				parent = cur;
 				cur = cur->_right;
 			}
-			else if (KofV(value) < KofV(cur->_data))
+			else if (KofT(data) < KofT(cur->_data))
 			{
 				parent = cur;
 				cur = cur->_left;
@@ -54,8 +73,8 @@ public:
 				return false;
 			}
 		}
-		cur = new node(value);
-		if (KofV(cur->_data) > KofV(parent->_data))
+		cur = new node(data);
+		if (KofT(cur->_data) > KofT(parent->_data))
 		{
 			parent->_right = cur;
 		}
@@ -157,15 +176,15 @@ public:
 
 	node* find(const K& key)
 	{
-		KeyOfValue KofV;
+		KeyOfT KofT;
 		node* cur = _root;
 		while (cur)
 		{
-			if (key > KofV(cur->_data))
+			if (key > KofT(cur->_data))
 			{
 				cur = cur->_right;
 			}
-			else if (key < KofV(cur->_data))
+			else if (key < KofT(cur->_data))
 			{
 				cur = cur->_left;
 			}
@@ -177,7 +196,7 @@ public:
 		return nullptr;
 	}
 private:
-	void rotate_right(node*& parent)
+	Toid rotate_right(node*& parent)
 	{
 		node* sub_left = parent->_left;
 		node* sub_left_right = sub_left->_right;

@@ -6,16 +6,24 @@ namespace Sashtok
 	template<class K, class V>
 	class map
 	{
-	public:
-		class map_KeyOfValue
+		class map_Key_of_T
 		{
-			const K& KofV(const pair<K, V>& value)
+			const K& operator()(const pair<K, V>& key_value)
 			{
-				return value.first;
+				return key_value.first;
 			}
 		};
+	public:
 		insert();
+
+		begin();
+
+		end();
+
+		begin();
+
+		end();
 	private:
-		RB_tree<K, pair<K, V>, map_KeyOfValue> _tree;
+		RB_tree<K, pair<K, V>, map_Key_of_T> _tree;
 	};
 }

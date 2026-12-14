@@ -9,16 +9,24 @@ namespace Sashtok
 	template<class K>
 	class set
 	{
-	public:
-		class set_KeyOfValue
+		class set_Key_of_T
 		{
-			const K& KofV(const K& key)
+			const K& operator()(const K& key)
 			{
 				return key;
 			}
 		};
+	public:
 		insert();
+
+		begin();
+
+		end();
+
+		begin();
+
+		end();
 	private:
-		RB_tree<K, K, set_KeyOfValue> _tree;
+		RB_tree<K, K, set_Key_of_T> _tree;
 	};
 }
