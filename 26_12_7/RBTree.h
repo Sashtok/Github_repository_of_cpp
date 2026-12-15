@@ -21,19 +21,49 @@ struct RB_tree_node
 	{}
 };
 
+template<class T, class Ref, class Ptr>
 struct RB_tree_iterator
 {
-	RB_tree_iterator();
+	using node = RB_tree_node<T>;
+	using self = RB_tree_iterator<T, Ref, Ptr>;
 
-	operator*();
+	node* _iterator_node = nullptr;
+	node* _root = nullptr;
 
-	operator->();
+	RB_tree_iterator(node* iterator_node, node* root)
+		: _iterator_node(iterator_node)
+		, _root(root)
+	{}
 
-	operator==();
+	Ref operator*()
+	{
+		return _iterator_node->_data;
+	}
 
-	operator!=();
+	Ptr operator->()
+	{
+		return &(_iterator_node->_data);
+	}
 
-	operator++();
+	bool operator==(node* other)
+	{
+		return _iterator_node == other;
+	}
+
+	bool operator!=()
+	{
+		return _iterator_node != other;
+	}
+
+	self operator++()
+	{
+
+	}
+
+	self operator--()
+	{
+
+	}
 };
 
 template<class K, class T, class KeyOfT>

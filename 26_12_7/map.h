@@ -23,6 +23,8 @@ namespace Sashtok
 		begin();
 
 		end();
+
+		operator[]();
 	private:
 		RB_tree<K, pair<K, V>, map_Key_of_T> _tree;
 	};
