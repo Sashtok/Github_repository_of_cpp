@@ -14,18 +14,41 @@ namespace Sashtok
 			}
 		};
 	public:
-		insert();
+		using iterator = typename RB_tree<K, pair<const K, V>, map_Key_of_T>::iterator;
+		using const_iterator = typename RB_tree<K, pair<const K, V>, map_Key_of_T>::const_iterator;
 
-		begin();
+		pair<iterator, bool> insert(const pair<K, V>& key_value = pair<K, V>())
+		{
+			return _tree(key_value);
+		}
 
-		end();
+		iterator begin()
+		{
+			return _tree.begin();
+		}
 
-		begin();
+		iterator end()
+		{
+			return _tree.end();
+		}
 
-		end();
+		const_iterator begin() const
+		{
+			return _tree.begin();
+		}
 
-		operator[]();
+		const_iterator end() const
+		{
+			return _tree.end();
+		}
+
+		V operator[](const K& key)
+		{
+			auto res = _tree.insert({ key, V() });
+			return res.first->second;
+		}
+
 	private:
-		RB_tree<K, pair<K, V>, map_Key_of_T> _tree;
+		RB_tree<K, pair<const K, V>, map_Key_of_T> _tree;
 	};
 }

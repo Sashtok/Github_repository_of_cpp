@@ -57,12 +57,90 @@ struct RB_tree_iterator
 
 	self operator++()
 	{
+		if (_iterator_node->_right)
+		{
+			node* min = _iterator_node->_right;
+			while (min->_left)
+			{
+				min = min->_left;
+			}
+			_iterator_node = min;
+			return { min, _root };
+		}
+		else
+		{
+			node* parent = _iterator_node->_parent;
+			node* current = _iterator_node;
+			while (parent && current != parent->_left)
+			{
+				parent = parent->_parent;
+				current = current->_parent;
+			}
+			_iterator_node = parent;
+			return { parent, _root };
+		}
+	}
 
+	self operator++(int)
+	{
+		node* temp = _iterator_node;
+		if (_iterator_node->_right)
+		{
+			node* min = _iterator_node->_right;
+			while (min->_left)
+			{
+				min = min->_left;
+			}
+			_iterator_node = min;
+		}
+		else
+		{
+			node* parent = _iterator_node->_parent;
+			node* current = _iterator_node;
+			while (parent && current != parent->_left)
+			{
+				parent = parent->_parent;
+				current = current->_parent;
+			}
+			_iterator_node = parent;
+		}
+		return { temp, _root };
 	}
 
 	self operator--()
 	{
-
+		if (_iterator_node == nullptr)
+		{
+			node* max = _root;
+			while (max->_right)
+			{
+				max = max->_right;
+			}
+			_iterator_node = max;
+			return { max, _root };
+		}
+		else if (_iterator_node->_left)
+		{
+			node* max = _iterator_node->_left;
+			while (max->_right)
+			{
+				min = min->_right;
+			}
+			_iterator_node = max;
+			return { max, _root };
+		}
+		else
+		{
+			node* parent = _iterator_node->_parent;
+			node* current = _iterator_node;
+			while (parent && current != parent->_right)
+			{
+				parent = parent->_parent;
+				current = current->_parent;
+			}
+			_iterator_node = parent;
+			return { parent, _root };
+		}
 	}
 };
 
@@ -71,18 +149,47 @@ class RB_tree
 {
 	using node = RB_tree_node<T>;
 public:
-	begin();
+	using iterator = RB_tree_iterator<T, T&, T*>;
+	using const_iterator = RB_tree_iterator<T, const T&, const T*>;
 
-	end();
+	iterator begin()
+	{
+		node* min = _root;
+		while (min->_left)
+		{
+			min = min->_left;
+		}
+		return { min, _root };
+	}
 
-	bool insert(const T& data)
+	iterator end()
+	{
+		return { nullptr, _root };
+	}
+
+	const_iterator begin() const
+	{
+		node* min = _root;
+		while (min->_left)
+		{
+			min = min->_left;
+		}
+		return { min, _root };
+	}
+
+	const_iterator end() const
+	{
+		return { nullptr, _root };
+	}
+
+	pair<iterator, bool> insert(const T& data)
 	{
 		KeyOfT KofT;
 		if (_root == nullptr)
 		{
 			_root = new node(data);
 			_root->_color = black;
-			return true;
+			return { { _root, _root }, true };
 		}
 		node* parent = _root;
 		node* cur = _root;
@@ -100,10 +207,11 @@ public:
 			}
 			else
 			{
-				return false;
+				return { { cur, _root }, false };
 			}
 		}
 		cur = new node(data);
+		node* temp = cur;
 		if (KofT(cur->_data) > KofT(parent->_data))
 		{
 			parent->_right = cur;
@@ -191,7 +299,7 @@ public:
 		}
 
 		_root->_color = black;
-		return true;
+		return { { temp, _root }, true };
 	}
 
 	int height()
