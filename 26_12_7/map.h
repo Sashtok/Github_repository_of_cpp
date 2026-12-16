@@ -6,20 +6,20 @@ namespace Sashtok
 	template<class K, class V>
 	class map
 	{
-		class map_Key_of_T
+		struct map_Key_of_T
 		{
-			const K& operator()(const pair<K, V>& key_value)
+			const K& operator()(const std::pair<const K, V>& key_value)
 			{
 				return key_value.first;
 			}
 		};
 	public:
-		using iterator = typename RB_tree<K, pair<const K, V>, map_Key_of_T>::iterator;
-		using const_iterator = typename RB_tree<K, pair<const K, V>, map_Key_of_T>::const_iterator;
+		using iterator = typename RB_tree<K, std::pair<const K, V>, map_Key_of_T>::iterator;
+		using const_iterator = typename RB_tree<K, std::pair<const K, V>, map_Key_of_T>::const_iterator;
 
-		pair<iterator, bool> insert(const pair<K, V>& key_value = pair<K, V>())
+		std::pair<iterator, bool> insert(const std::pair<K, V>& key_value = std::pair<K, V>())
 		{
-			return _tree(key_value);
+			return _tree.insert(key_value);
 		}
 
 		iterator begin()
@@ -42,13 +42,13 @@ namespace Sashtok
 			return _tree.end();
 		}
 
-		V operator[](const K& key)
+		V& operator[](const K& key)
 		{
 			auto res = _tree.insert({ key, V() });
 			return res.first->second;
 		}
 
 	private:
-		RB_tree<K, pair<const K, V>, map_Key_of_T> _tree;
+		RB_tree<K, std::pair<const K, V>, map_Key_of_T> _tree;
 	};
 }

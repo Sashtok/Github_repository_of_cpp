@@ -45,14 +45,14 @@ struct RB_tree_iterator
 		return &(_iterator_node->_data);
 	}
 
-	bool operator==(node* other)
+	bool operator==(const self& other)
 	{
-		return _iterator_node == other;
+		return _iterator_node == other._iterator_node;
 	}
 
-	bool operator!=()
+	bool operator!=(const self& other)
 	{
-		return _iterator_node != other;
+		return _iterator_node != other._iterator_node;
 	}
 
 	self operator++()
@@ -83,7 +83,7 @@ struct RB_tree_iterator
 
 	self operator++(int)
 	{
-		node* temp = _iterator_node;
+		self temp = *this;
 		if (_iterator_node->_right)
 		{
 			node* min = _iterator_node->_right;
@@ -104,7 +104,7 @@ struct RB_tree_iterator
 			}
 			_iterator_node = parent;
 		}
-		return { temp, _root };
+		return temp;
 	}
 
 	self operator--()
@@ -124,7 +124,7 @@ struct RB_tree_iterator
 			node* max = _iterator_node->_left;
 			while (max->_right)
 			{
-				min = min->_right;
+				max = max->_right;
 			}
 			_iterator_node = max;
 			return { max, _root };
@@ -141,6 +141,41 @@ struct RB_tree_iterator
 			_iterator_node = parent;
 			return { parent, _root };
 		}
+	}
+
+	self operator--(int)
+	{
+		self temp = *this;
+		if (_iterator_node == nullptr)
+		{
+			node* max = _root;
+			while (max->_right)
+			{
+				max = max->_right;
+			}
+			_iterator_node = max;
+		}
+		else if (_iterator_node->_left)
+		{
+			node* max = _iterator_node->_left;
+			while (max->_right)
+			{
+				max = max->_right;
+			}
+			_iterator_node = max;
+		}
+		else
+		{
+			node* parent = _iterator_node->_parent;
+			node* current = _iterator_node;
+			while (parent && current != parent->_right)
+			{
+				parent = parent->_parent;
+				current = current->_parent;
+			}
+			_iterator_node = parent;
+		}
+		return temp;
 	}
 };
 
@@ -182,7 +217,7 @@ public:
 		return { nullptr, _root };
 	}
 
-	pair<iterator, bool> insert(const T& data)
+	std::pair<iterator, bool> insert(const T& data)
 	{
 		KeyOfT KofT;
 		if (_root == nullptr)
@@ -333,8 +368,17 @@ public:
 		}
 		return nullptr;
 	}
+
+	RB_tree() = default;
+
+	~RB_tree()
+	{
+		destroy(_root);
+		_root = nullptr;
+	}
+
 private:
-	Toid rotate_right(node*& parent)
+	void rotate_right(node*& parent)
 	{
 		node* sub_left = parent->_left;
 		node* sub_left_right = sub_left->_right;
@@ -410,6 +454,17 @@ private:
 			return 0;
 		}
 		return _size(root->_left) + _size(root->_right) + 1;
+	}
+
+	void destroy(node*& root)
+	{
+		if (root == nullptr)
+		{
+			return;
+		}
+		destroy(root->_left);
+		destroy(root->_right);
+		delete root;
 	}
 private:
 	node* _root = nullptr;
