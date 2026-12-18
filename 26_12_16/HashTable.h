@@ -1,7 +1,13 @@
 ﻿#pragma once
 #include<iostream>
 
-namespace Sashtok
+class hash_table
 {
+public:
+	hash_table();
 
-}
+	insert();
+
+private:
+
+};
