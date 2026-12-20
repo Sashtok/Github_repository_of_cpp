@@ -25,7 +25,8 @@ class hash_table
 {
 public:
 	hash_table(size_t n = size_t())
-		: _table(__stl_next_prime(0))
+		//: _table(__stl_next_prime(0))
+		: _table(n)
 	{}
 
 	unsigned long __stl_next_prime(unsigned long n)
@@ -44,23 +45,99 @@ public:
 
 		const unsigned long* first = __stl_prime_list;
 		const unsigned long* last = __stl_prime_list + __stl_num_primes;
-		const unsigned long* pos = lower_bound(first, last, n);
+		const unsigned long* pos = std::lower_bound(first, last, n);
 		return pos == last ? *(last - 1) : *pos;
 	}
 
 	bool insert(const std::pair<K, V>& key_value)
 	{
-		
+		if (find(key_value.first))
+		{
+			return false;
+		}
+
+		if (1.0 * _n / _table.size() >= 0.7)
+		{
+			//hash_table<K, V> other(__stl_next_prime(_table.size()));
+			hash_table<K, V> other;
+			other._table.resize(2 * _table.size());
+			for (auto x : _table)
+			{
+				if (x._state == EXIST)
+				{
+					other.insert(x._key_value);
+				}
+			}
+			_table.swap(other._table);
+		}
+
+		int hash0 = key_value.first % _table.size();
+		int hashi = hash0;
+		int i = 1;
+
+		// 线性探测
+		while (_table[hashi]._state == exist)
+		{
+			hashi = (hash0 + i) % _table.size();
+			++i;
+		}
+
+		// ⼆次探测
+		/*int flag = 1;
+		while (_table[hashi]._state == EXIST)
+		{
+			int size = _table.size();
+			hashi = (hash0 + i * i * flag) % size;
+			if (hashi < 0)
+			{
+				hashi += _table.size();
+			}
+			if (flag == 1)
+			{
+				flag = -1;
+			}
+			else
+			{
+				flag = 1;
+				++i;
+			}
+		}*/
+
+		_table[hashi]._key_value = key_value;
+		_table[hashi]._state = EXIST;
+		++_n;
+		return true;
 	}
 
-	find() const
+	hash_data<K, V>* find(const K& key)
 	{
-
+		int hash0 = key % _table.size();
+		int hashi = hash0;
+		int i = 1;
+		while (_table[hashi]._state != EMPTY)
+		{
+			if (_table[hashi]._state == EXIST && _table[hashi]._key_value.first == key)
+			{
+				return &_table[hashi];
+			}
+			hashi = (hash0 + i) % _table.size();
+			++i;
+		}
+		return nullptr;
 	}
 
-	bool erase()
+	bool erase(const K& key)
 	{
-
+		hash_data<K, V>* temp = find(key);
+		if (temp)
+		{
+			temp->_state = DELETE;
+			--_n;
+		}
+		else
+		{
+			return false;
+		}
 	}
 private:
 	std::vector<hash_data<K, V>> _table;
