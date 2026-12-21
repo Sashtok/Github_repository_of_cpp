@@ -25,8 +25,7 @@ class hash_table
 {
 public:
 	hash_table(size_t n = size_t())
-		//: _table(__stl_next_prime(0))
-		: _table(n)
+		: _table(__stl_next_prime(0))
 	{}
 
 	unsigned long __stl_next_prime(unsigned long n)
@@ -58,9 +57,7 @@ public:
 
 		if (1.0 * _n / _table.size() >= 0.7)
 		{
-			//hash_table<K, V> other(__stl_next_prime(_table.size()));
-			hash_table<K, V> other;
-			other._table.resize(2 * _table.size());
+			hash_table<K, V> other(__stl_next_prime(_table.size()));
 			for (auto x : _table)
 			{
 				if (x._state == EXIST)
@@ -76,7 +73,7 @@ public:
 		int i = 1;
 
 		// 线性探测
-		while (_table[hashi]._state == exist)
+		while (_table[hashi]._state == EXIST)
 		{
 			hashi = (hash0 + i) % _table.size();
 			++i;
