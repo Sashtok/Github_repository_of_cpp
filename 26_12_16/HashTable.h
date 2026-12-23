@@ -68,9 +68,9 @@ public:
 			_table.swap(other._table);
 		}
 
-		int hash0 = key_value.first % _table.size();
-		int hashi = hash0;
-		int i = 1;
+		size_t hash0 = key_value.first % _table.size();
+		size_t hashi = hash0;
+		size_t i = 1;
 
 		// 线性探测
 		while (_table[hashi]._state == EXIST)
@@ -108,9 +108,9 @@ public:
 
 	hash_data<K, V>* find(const K& key)
 	{
-		int hash0 = key % _table.size();
-		int hashi = hash0;
-		int i = 1;
+		size_t hash0 = key % _table.size();
+		size_t hashi = hash0;
+		size_t i = 1;
 		while (_table[hashi]._state != EMPTY)
 		{
 			if (_table[hashi]._state == EXIST && _table[hashi]._key_value.first == key)
