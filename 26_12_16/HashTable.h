@@ -20,7 +20,16 @@ struct hash_data
 	{}
 };
 
-template<class K, class V>
+template<class K>
+struct hash
+{
+	size_t operator()(const K& K)
+	{
+		return (size_t)K;
+	}
+};
+
+template<class K, class V, class Hash = hash<K>>
 class hash_table
 {
 public:
@@ -68,14 +77,15 @@ public:
 			_table.swap(other._table);
 		}
 
-		size_t hash0 = key_value.first % _table.size();
+		Hash hash;
+		size_t hash0 = hash(key_value.first) % _table.size();
 		size_t hashi = hash0;
 		size_t i = 1;
 
 		// 线性探测
 		while (_table[hashi]._state == EXIST)
 		{
-			hashi = (hash0 + i) % _table.size();
+			hashi = hash(hash0 + i) % _table.size();
 			++i;
 		}
 
@@ -108,7 +118,8 @@ public:
 
 	hash_data<K, V>* find(const K& key)
 	{
-		size_t hash0 = key % _table.size();
+		Hash hash;
+		size_t hash0 = hash(key) % _table.size();
 		size_t hashi = hash0;
 		size_t i = 1;
 		while (_table[hashi]._state != EMPTY)
@@ -117,7 +128,7 @@ public:
 			{
 				return &_table[hashi];
 			}
-			hashi = (hash0 + i) % _table.size();
+			hashi = hash(hash0 + i) % _table.size();
 			++i;
 		}
 		return nullptr;
