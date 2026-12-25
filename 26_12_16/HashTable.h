@@ -21,7 +21,7 @@ struct hash_data
 };
 
 template<class K>
-struct hash
+struct hash_func
 {
 	size_t operator()(const K& K)
 	{
@@ -29,7 +29,7 @@ struct hash
 	}
 };
 
-template<class K, class V, class Hash = hash<K>>
+template<class K, class V, class Hash = hash_func<K>>
 class hash_table
 {
 public:
