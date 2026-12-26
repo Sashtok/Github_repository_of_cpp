@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include<iostream>
 #include<vector>
+#include<string>
 
 enum State
 {
@@ -23,9 +24,23 @@ struct hash_data
 template<class K>
 struct hash_func
 {
-	size_t operator()(const K& K)
+	size_t operator()(const K& k)
 	{
-		return (size_t)K;
+		return (size_t)k;
+	}
+};
+
+template<>
+struct hash_func<std::string>
+{
+	size_t operator()(const std::string& s)
+	{
+		size_t res = 0;
+		for (auto c : s)
+		{
+			res = res * 131 + c;
+		}
+		return res;
 	}
 };
 
