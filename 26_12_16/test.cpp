@@ -37,6 +37,7 @@
 
 int main()
 {
+	hash_table<std::string, std::string> ht;
 
 	return 0
 }
