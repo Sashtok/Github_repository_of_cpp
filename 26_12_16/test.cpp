@@ -37,7 +37,7 @@
 
 int main()
 {
-	hash_table<std::string, std::string> ht;
+	open_address::hash_table<std::string, std::string> ht;
 
-	return 0
+	return 0;
 }
