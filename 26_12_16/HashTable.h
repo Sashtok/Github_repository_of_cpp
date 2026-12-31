@@ -181,6 +181,10 @@ namespace hash_bucket
 	template<class K, class V, class Hash = hash_func<K>>
 	class hash_table
 	{
+		
+	public:
 		insert();
+	private:
+
 	};
 }
