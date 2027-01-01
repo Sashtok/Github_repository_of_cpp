@@ -183,7 +183,10 @@ namespace hash_bucket
 	{
 		
 	public:
-		insert();
+		insert()
+		{
+
+		}
 	private:
 
 	};
